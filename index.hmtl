@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10040b">
+
+<title>Hendthi Maa ❤️ | Our Little Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ff82ae;
+  --red:#e52d65;
+  --light:#ffe0eb;
+  --dark:#10040b;
+  --card:#24101c;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+  background:var(--dark);
+  color:white;
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
+}
+
+button {font-family:inherit;}
+
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:20;
+}
+
+.particle {
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {transform:translateY(0) rotate(0);opacity:0;}
+  15% {opacity:.8;}
+  100% {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+/* OPENING */
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:radial-gradient(circle,#57132f,#10040b 70%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  transition:opacity 1s, visibility 1s;
+}
+
+#intro.hide {
+  opacity:0;
+  visibility:hidden;
+}
+
+.intro-content {max-width:550px;}
+
+.envelope {
+  font-size:95px;
+  display:block;
+  animation:pulse 1.5s infinite;
+  margin:25px;
+  filter:drop-shadow(0 0 25px #ff4f91);
+}
+
+@keyframes pulse {
+  50% {transform:scale(1.13);}
+}
+
+/* GENERAL */
+section {
+  min-height:100vh;
+  padding:90px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+h1,h2,h3 {
+  font-family:"Cormorant Garamond",serif;
+}
+
+h1 {
+  font-size:clamp(48px,10vw,88px);
+  line-height:1.05;
+  color:var(--light);
+  text-shadow:0 0 30px #ff397c50;
+}
+
+h2 {
+  color:var(--pink);
+  font-size:clamp(38px,7vw,58px);
+  margin-bottom:20px;
+}
+
+h3 {
+  color:var(--light);
+  font-size:29px;
+  margin-bottom:10px;
+}
+
+p {
+  color:#e9cbd9;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.eyebrow {
+  color:var(--pink);
+  letter-spacing:4px;
+  font-size:11px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.btn {
+  background:linear-gradient(135deg,#a90e43,#ef3978);
+  border:1px solid #ff9fc1;
+  color:white;
+  padding:14px 30px;
+  border-radius:40px;
+  margin-top:25px;
+  cursor:pointer;
+  transition:.3s;
+  font-size:13px;
+  box-shadow:0 0 25px #e52d6545;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 35px #ff397c90;
+}
+
+.hero {
+  background:radial-gradient(ellipse,#60112f55,transparent 65%);
+}
+
+.hero-content,.content {
+  width:100%;
+  max-width:850px;
+  margin:auto;
+}
+
+.big-heart {
+  font-size:65px;
+  margin-bottom:20px;
+  animation:pulse 1.5s infinite;
+  filter:drop-shadow(0 0 20px #ff397c);
+}
+
+/* STORY CARDS */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+  margin-top:30px;
+}
+
+.card {
+  background:linear-gradient(145deg,#2a1222,#180b14);
+  border:1px solid #ff82ae45;
+  padding:28px 22px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  border-color:var(--pink);
+  box-shadow:0 10px 30px #ff397c20;
+}
+
+.emoji {
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+/* TIMELINE */
+.timeline {
+  max-width:620px;
+  margin:35px auto 0;
+  border-left:1px solid var(--pink);
+  text-align:left;
+}
+
+.event {
+  position:relative;
+  padding:10px 25px 30px;
+}
+
+.event:before {
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:18px;
+  height:11px;
+  width:11px;
+  border-radius:50%;
+  background:var(--pink);
+  box-shadow:0 0 15px var(--pink);
+}
+
+/* PHOTOGRAPHS */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin-top:30px;
+}
+
+.photo {
+  background:#281321;
+  border:1px solid #ff82ae55;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.photo img {
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+  transition:.5s;
+}
+
+.photo:hover img {transform:scale(1.06);}
+
+.photo p {padding:12px;}
+
+/* LETTER */
+.letter-box {
+  max-width:650px;
+  width:100%;
+  margin:30px auto 0;
+  padding:30px;
+  background:linear-gradient(145deg,#321329,#180914);
+  border:1px solid #ff82ae66;
+  border-radius:22px;
+  display:none;
+  animation:appear .8s ease;
+}
+
+.letter-box.show {display:block;}
+
+.letter-text {
+  white-space:pre-line;
+  text-align:left;
+  margin-top:20px;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+/* COUNTDOWN */
+.countdown {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:35px 0;
+}
+
+.time {
+  background:#351426;
+  border:1px solid #ff82ae66;
+  border-radius:15px;
+  width:105px;
+  padding:18px 8px;
+}
+
+.time strong {
+  display:block;
+  font-size:30px;
+  color:var(--pink);
+}
+
+.time span {
+  font-size:10px;
+  color:#edc9d9;
+}
+
+/* FINAL */
+.final {
+  background:radial-gradient(ellipse,#76153755,transparent 65%);
+}
+
+#finalMessage {
+  display:none;
+  margin-top:30px;
+  animation:appear 1s ease;
+}
+
+footer {
+  padding:35px 15px;
+  background:#090308;
+  text-align:center;
+  font-size:12px;
+  color:#e8a9c2;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:550px) {
+  .gallery {grid-template-columns:1fr;}
+  .photo img {height:300px;}
+  section {padding:75px 18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- OPENING SURPRISE -->
+<div id="intro">
+  <div class="intro-content">
+    <div class="eyebrow">A special surprise awaits</div>
+    <div class="envelope">💌</div>
+    <h2>Hendthi Maa</h2>
+    <p>
+      Someone has made a little world of memories
+      and happiness just for you.
+    </p>
+    <button class="btn" onclick="startSurprise()">
+      OPEN YOUR SURPRISE ❤️
+    </button>
+    <p style="margin-top:25px;font-size:11px">
+      FROM NINNA NECHIDAVANU
+    </p>
+  </div>
+</div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="big-heart">❤️</div>
+    <div class="eyebrow">Our Little World</div>
+
+    <h1>Hendthi Maa,<br>This Is For You</h1>
+
+    <p style="margin-top:25px">
+      Some people become beautiful parts of our memories.
+      This little website is a celebration of those moments.
+    </p>
+
+    <button class="btn" onclick="goTo('story')">
+      EXPLORE OUR STORY ✨
+    </button>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="content reveal">
+    <div class="eyebrow">Chapter 01</div>
+    <h2>Our Little Story 🌷</h2>
+
+    <p>
+      Every beautiful story has its own beginning.
+      Here are a few little chapters worth remembering.
+    </p>
+
+    <div class="timeline">
+      <div class="event">
+        <h3>✨ The Beginning</h3>
+        <p>A special beginning that deserves a place in our memories.</p>
+      </div>
+
+      <div class="event">
+        <h3>🌸 The Little Moments</h3>
+        <p>Conversations, laughter and moments that made ordinary days special.</p>
+      </div>
+
+      <div class="event">
+        <h3>💗 The Journey</h3>
+        <p>More experiences, more learning and more beautiful memories ahead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL THINGS -->
+<section>
+  <div class="content reveal">
+    <div class="eyebrow">Chapter 02</div>
+    <h2>Why You Are Special ❤️</h2>
+
+    <div class="grid">
+      <div class="card">
+        <div class="emoji">🌹</div>
+        <h3>Your Smile</h3>
+        <p>A little smile can make an ordinary day brighter.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🦋</div>
+        <h3>Your Nature</h3>
+        <p>The things that make you uniquely yourself.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">✨</div>
+        <h3>Your Dreams</h3>
+        <p>May you always find the courage to follow your dreams.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">💖</div>
+        <h3>Our Memories</h3>
+        <p>Little moments that deserve to be remembered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="content reveal">
+    <div class="eyebrow">Chapter 03</div>
+    <h2>Our Memory Gallery 📸</h2>
+
+    <p>
+      A photograph is a little window to a beautiful memory.
+    </p>
+
+    <div class="gallery">
+      <div class="photo">
+        <img src="photos/photo1.jpg" alt="Our first memory">
+        <p>🌷 A beautiful moment</p>
+      </div>
+
+      <div class="photo">
+        <img src="photos/photo2.jpg" alt="A special memory">
+        <p>✨ A special memory</p>
+      </div>
+
+      <div class="photo">
+        <img src="photos/photo3.jpg" alt="Our favourite moment">
+        <p>💗 A favourite moment</p>
+      </div>
+
+      <div class="photo">
+        <img src="photos/photo4.jpg" alt="Another memory">
+        <p>🦋 Another chapter</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter">
+  <div class="content reveal">
+    <div class="eyebrow">Chapter 04</div>
+    <h2>A Little Letter 💌</h2>
+
+    <div class="envelope">💌</div>
+
+    <p>
+      There are a few things that words alone
+      sometimes find difficult to express.
+    </p>
+
+    <button class="btn" onclick="openLetter()">
+      OPEN MY LETTER ❤️
+    </button>
+
+    <div class="letter-box" id="letterBox">
+      <h3>Dear Hendthi Maa, ❤️</h3>
+
+      <p class="letter-text">
+As 2026 comes to an end, I wanted to give you something different.
+
+This little website is made with lots of care, just to celebrate the memories and special moments that make life beautiful.
+
+Thank you for being a part of my journey.
+
+I wish you a wonderful 2027 filled with happiness, good health, success, peace and beautiful opportunities.
+
+May every dream you work towards come closer, and may you always have a reason to smile.
+
+Let's welcome another year with positivity, understanding and unforgettable memories.
+
+Happy New Year, Hendthi Maa! ❤️
+
+                                      Yours,
+                              Ninna Nechidavanu.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+  <div class="content reveal">
+    <div class="eyebrow">Chapter 05</div>
+    <h2>Countdown To 2027 🎆</h2>
+
+    <p>A new year. A fresh beginning. Beautiful possibilities.</p>
+
+    <div class="countdown">
+      <div class="time">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+
+      <div class="time">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+
+      <div class="time">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+
+      <div class="time">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="final">
+  <div class="content reveal">
+    <div class="big-heart">❤️</div>
+
+    <div class="eyebrow">The Final Chapter</div>
+
+    <h1>Happy New Year<br>2027!</h1>
+
+    <p style="margin-top:25px">
+      Hendthi Maa, may this year bring you
+      endless happiness, wonderful achievements
+      and beautiful memories.
+    </p>
+
+    <button class="btn" onclick="finalSurprise()">
+      ONE LAST SURPRISE 💗
+    </button>
+
+    <div id="finalMessage">
+      <h2>Always Keep Smiling! 🌹</h2>
+
+      <p>
+        This little website is a reminder
+        that special memories deserve
+        a special place.
+      </p>
+
+      <h3 style="margin-top:25px">
+        With love and good wishes ❤️
+      </h3>
+
+      <p style="color:var(--pink)">
+        Ninna Nechidavanu
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with ❤️ and lots of care
+  <br><br>
+  Hendthi Maa | New Year 2027
+</footer>
+
+<script>
+
+// PERSONAL DETAILS
+const HER_NAME = "Hendthi Maa";
+const SENDER_NAME = "Ninna Nechidavanu";
+
+// OPENING ANIMATION
+function startSurprise() {
+  document.getElementById("intro").classList.add("hide");
+
+  setTimeout(() => {
+    document.getElementById("home").scrollIntoView({
+      behavior:"smooth"
+    });
+  },500);
+}
+
+// NAVIGATION
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+// SECRET LETTER
+function openLetter() {
+  const box = document.getElementById("letterBox");
+  box.classList.add("show");
+
+  setTimeout(() => {
+    box.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  },100);
+}
+
+// COUNTDOWN: INDIAN STANDARD TIME
+const target = new Date(
+  "2027-01-01T00:00:00+05:30"
+).getTime();
+
+function updateCountdown() {
+  const diff = target - Date.now();
+
+  if(diff <= 0) {
+    document.querySelector(".countdown").innerHTML =
+      "<h2>🎉 HAPPY NEW YEAR 2027! ❤️</h2>";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(diff % 86400000 / 3600000);
+
+  document.getElementById("minutes").textContent =
+    Math.floor(diff % 3600000 / 60000);
+
+  document.getElementById("seconds").textContent =
+    Math.floor(diff % 60000 / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// FLOATING HEARTS AND FLOWERS
+function createParticle() {
+  const container = document.getElementById("particles");
+  const item = document.createElement("div");
+
+  item.className = "particle";
+
+  const symbols = ["❤️","💕","✨","🌸","💗"];
+  item.textContent =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  item.style.left = Math.random()*100 + "vw";
+  item.style.fontSize = (12+Math.random()*18)+"px";
+  item.style.animationDuration =
+    (6+Math.random()*6)+"s";
+
+  container.appendChild(item);
+
+  setTimeout(() => item.remove(),12000);
+}
+
+setInterval(createParticle,650);
+
+// FINAL SURPRISE
+function finalSurprise() {
+  document.getElementById("finalMessage").style.display =
+    "block";
+
+  for(let i=0;i<25;i++) {
+    createParticle();
+  }
+}
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
