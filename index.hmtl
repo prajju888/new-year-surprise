@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Hendthi Maa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --pink:#ffb4d3;
+ --gold:#eac68b;
+ --dark:#130817;
+}
+
+body{
+ background:var(--dark);
+ color:white;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ color:white;
+ padding:15px 30px;
+ border-radius:40px;
+ background:linear-gradient(110deg,#d93b83,#9639a9);
+ box-shadow:0 0 25px #ff69b477;
+ font-size:15px;
+ transition:.3s;
+}
+
+button:hover{transform:scale(1.06)}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ color:var(--pink);
+}
+
+#lock{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:grid;
+ place-items:center;
+ padding:20px;
+ background:
+ radial-gradient(ellipse at top,#682849,#211026 65%,#100714);
+}
+
+.lock-card{
+ width:min(100%,390px);
+ padding:40px 25px;
+ text-align:center;
+ border:1px solid #ffb4d366;
+ border-radius:28px;
+ background:#ffffff0e;
+ backdrop-filter:blur(18px);
+ box-shadow:0 0 60px #fa6ab044;
+}
+
+.lock-card .flower{
+ font-size:55px;
+ margin-bottom:15px;
+ animation:sway 3s infinite;
+}
+
+.lock-card h1{
+ font-size:48px;
+ font-family:'Great Vibes',cursive;
+ color:var(--pink);
+}
+
+.lock-card p{margin:15px 0;color:#f5d7e8}
+
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #ffb4d3;
+ border-radius:30px;
+ background:#ffffff12;
+ color:white;
+ text-align:center;
+ outline:none;
+ margin:15px 0;
+}
+
+#website{display:none}
+
+.hero{
+ min-height:100svh;
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:30px 15px;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at center,#642344 0%,#2a112c 55%,#100714 100%);
+}
+
+.hero:before,.hero:after{
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ filter:blur(80px);
+ background:#ff469c55;
+}
+
+.hero:before{top:10%;left:-100px}
+.hero:after{bottom:10%;right:-100px;background:#a64aff44}
+
+.top-label{
+ letter-spacing:5px;
+ color:var(--gold);
+ font-size:11px;
+ position:relative;
+ z-index:2;
+}
+
+.hero h1{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(60px,13vw,100px);
+ color:#ffd3e5;
+ text-shadow:0 0 35px #ff5ba7;
+ margin-top:25px;
+ position:relative;
+ z-index:2;
+}
+
+.hero .year{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(65px,15vw,105px);
+ font-weight:700;
+ color:#fff0d8;
+ text-shadow:0 0 30px #eac68b99;
+}
+
+.hero .name{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(48px,10vw,70px);
+ color:#ff9fca;
+ margin:15px;
+ position:relative;
+ z-index:2;
+}
+
+.hero p{
+ line-height:2;
+ color:#f5dce9;
+ position:relative;
+ z-index:2;
+}
+
+.flower-line{
+ font-size:30px;
+ letter-spacing:10px;
+ margin:25px 0;
+ position:relative;
+ z-index:2;
+}
+
+.hero button{position:relative;z-index:2}
+
+.section{
+ width:min(850px,100%);
+ margin:auto;
+ padding:85px 20px;
+ text-align:center;
+}
+
+.heading{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(42px,9vw,62px);
+ color:#ffb3d4;
+ margin-bottom:25px;
+ text-shadow:0 0 20px #ff68a755;
+}
+
+.subtitle{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:4px;
+ margin-bottom:12px;
+}
+
+.flower-divider{
+ font-size:26px;
+ letter-spacing:9px;
+ margin:25px 0;
+}
+
+.letter{
+ padding:35px 25px;
+ border-radius:25px;
+ border:1px solid #ffb4d344;
+ background:linear-gradient(145deg,#44203e,#25132c);
+ box-shadow:0 15px 45px #0005;
+ line-height:2.2;
+ color:#ffe5f0;
+ text-align:left;
+}
+
+.letter strong{color:#ffb1d2}
+
+.envelope{
+ font-size:65px;
+ cursor:pointer;
+ display:inline-block;
+ animation:float 3s infinite ease-in-out;
+}
+
+#letter-content{display:none;margin-top:20px}
+
+.photos{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+
+.photo-frame{
+ padding:9px;
+ background:linear-gradient(135deg,#e8bf88,#9d4b72,#f3c5d5);
+ border-radius:18px;
+ box-shadow:0 10px 35px #0008;
+}
+
+.photo-frame img{
+ display:block;
+ width:100%;
+ height:260px;
+ object-fit:cover;
+ border-radius:12px;
+}
+
+.photo-caption{
+ color:#ffd3e5;
+ margin-top:12px;
+ font-family:'Great Vibes',cursive;
+ font-size:27px;
+}
+
+.music-card{
+ padding:30px 20px;
+ border-radius:25px;
+ border:1px solid #e9b6d455;
+ background:linear-gradient(140deg,#46203e,#22132d);
+}
+
+.music-disc{
+ font-size:65px;
+ animation:spin 9s linear infinite;
+}
+
+audio{width:100%;margin-top:20px}
+
+.journey{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:22px;
+ flex-wrap:wrap;
+ font-size:30px;
+ padding:30px 0;
+}
+
+.journey span:nth-child(even){
+ transform:translateY(20px) rotate(-25deg);
+}
+
+.journey span:nth-child(odd){
+ transform:translateY(-15px) rotate(25deg);
+}
+
+.final{
+ min-height:85vh;
+ padding:45px 20px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background:radial-gradient(ellipse,#632442,#160b1e 70%);
+}
+
+.final h2{
+ font-family:'Great Vibes',cursive;
+ font-size:65px;
+ color:#ffb1d2;
+ margin:20px;
+}
+
+.final p{line-height:2;color:#ffe0ed}
+
+footer{
+ padding:30px;
+ text-align:center;
+ color:#dca5c1;
+ font-size:12px;
+}
+
+.falling{
+ position:fixed;
+ top:-50px;
+ z-index:100;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+
+.sparkle{
+ position:fixed;
+ color:#ffdfaa;
+ pointer-events:none;
+ animation:twinkle 2s infinite alternate;
+ z-index:1;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+
+@keyframes sway{
+ 50%{transform:rotate(12deg) scale(1.1)}
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.4)}
+}
+
+@media(max-width:450px){
+ .photo-frame img{height:185px}
+ .section{padding:65px 16px}
+ .letter{padding:25px 19px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD GATE -->
+
+<div id="lock">
+ <div class="lock-card">
+  <div class="flower">🪷🌹🤍</div>
+  <h1>Hendthi Maa</h1>
+  <p>A secret little world awaits you...</p>
+  <p>✨ Enter the special code ✨</p>
+
+  <input id="pass" type="password"
+  placeholder="Your secret passcode">
+
+  <button onclick="unlock()">Unlock My Surprise 💗</button>
+
+  <p id="error"></p>
+  <div style="margin-top:20px">🌹 🪷 🌼 🤍</div>
+ </div>
+</div>
+
+<div id="website">
+
+<!-- WELCOME -->
+
+<section class="hero">
+
+ <div class="top-label">A SPECIAL NEW YEAR GIFT</div>
+
+ <div class="flower-line">🌹 🪷 🤍 🌹</div>
+
+ <h1>Happy New Year</h1>
+
+ <div class="year">2027</div>
+
+ <div class="name">Hendthi Maa ❤️</div>
+
+ <p>
+  A beautiful new beginning,<br>
+  filled with beautiful wishes.
+ </p>
+
+ <div class="flower-line">🤍 🌸 🪷 🌹</div>
+
+ <button onclick="goTo('letter')">
+  Discover Your Surprise 💌
+ </button>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="section" id="letter">
+
+ <div class="subtitle">A MESSAGE FROM MY HEART</div>
+
+ <h2 class="heading">A Little Letter For You</h2>
+
+ <div class="flower-divider">🌹 🤍 🪷</div>
+
+ <div class="envelope" onclick="openLetter()">💌</div>
+
+ <p style="color:#ffc5dd">Tap the letter to open your wishes</p>
+
+ <div id="letter-content">
+
+  <div class="letter">
+
+   Dear Hendthi Maa ❤️,
+
+   <br><br>
+
+   A new year is here, and I want to wish
+   you a wonderful 2027.
+
+   <br><br>
+
+   May your life bloom like a beautiful lotus,
+   may your days be as lovely as roses,
+   and may your happiness spread like jasmine.
+
+   <br><br>
+
+   May you achieve your dreams,
+   find success in everything you do,
+   and always have a reason to smile.
+
+   <br><br>
+
+   Thank you for being a special part
+   of my beautiful memories.
+
+   <br><br>
+
+   Wishing you endless happiness,
+   peace and beautiful moments this year.
+
+   <br><br>
+
+   Happy New Year, Hendthi Maa! ❤️
+
+   <br><br>
+
+   <strong>With love and warm wishes,<br>
+   Ninna Nechidavanu ❤️</strong>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PHOTO MEMORIES -->
+
+<section class="section">
+
+ <div class="subtitle">TWO PICTURES • COUNTLESS MEMORIES</div>
+
+ <h2 class="heading">Beautiful Memories 📸</h2>
+
+ <div class="flower-divider">🌸 🌹 🤍</div>
+
+ <div class="photos">
+
+  <div>
+   <div class="photo-frame">
+    <img src="images/photo1.jpg" alt="Memory one">
+   </div>
+   <p class="photo-caption">A special memory</p>
+  </div>
+
+  <div>
+   <div class="photo-frame">
+    <img src="images/photo2.jpg" alt="Memory two">
+   </div>
+   <p class="photo-caption">A beautiful moment</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section class="section">
+
+ <div class="subtitle">A MELODY FOR YOU</div>
+
+ <h2 class="heading">Our Special Song 🎵</h2>
+
+ <div class="music-card">
+
+  <div class="music-disc">💿</div>
+
+  <h3 class="script" style="font-size:38px;margin:15px">
+   Just For You
+  </h3>
+
+  <p style="color:#f6cce0">
+   Let this song make your day special.
+  </p>
+
+  <audio controls loop>
+   <source src="music/song.mp3" type="audio/mpeg">
+  </audio>
+
+ </div>
+
+</section>
+
+<!-- FOOTPRINTS -->
+
+<section class="section">
+
+ <div class="subtitle">A BEAUTIFUL NEW BEGINNING</div>
+
+ <h2 class="heading">A Journey Of Memories 👣</h2>
+
+ <p style="color:#f4d5e4;line-height:2">
+ May the coming year be filled with happiness,
+ new experiences and unforgettable memories.
+ </p>
+
+ <div class="journey">
+  <span>👣</span>
+  <span>👣</span>
+  <span>👣</span>
+  <span>👣</span>
+  <span>👣</span>
+ </div>
+
+ <div class="flower-divider">🌹 🪷 🤍 🌼</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+ <div style="font-size:65px">💖</div>
+
+ <h2>Hendthi Maa</h2>
+
+ <p>
+  May your dreams bloom beautifully,<br>
+  your days shine brightly,<br>
+  and your year be full of happiness.
+ </p>
+
+ <h2>Happy New Year 2027!</h2>
+
+ <div class="flower-divider">🌹 🪷 🤍 🌸</div>
+
+ <p>With love, Ninna Nechidavanu ❤️</p>
+
+</section>
+
+<footer>
+  🌹 A LITTLE SURPRISE MADE WITH CARE 🌹
+  <br><br>
+  For Hendthi Maa • 2027
+</footer>
+
+</div>
+
+<script>
+
+const SECRET_CODE="HENDTHI2027";
+
+function unlock(){
+ const val=document.getElementById("pass").value;
+
+ if(val===SECRET_CODE){
+  document.getElementById("lock").style.display="none";
+  document.getElementById("website").style.display="block";
+  startDecorations();
+ }else{
+  document.getElementById("error").textContent=
+  "Try again! Your surprise is waiting 💗";
+ }
+}
+
+document.getElementById("pass").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlock();
+});
+
+function goTo(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openLetter(){
+ const content=document.getElementById("letter-content");
+ content.style.display="block";
+ content.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function startDecorations(){
+
+ const items=["🌹","🌸","💗","❤️","🤍","✨","🪷"];
+
+ setInterval(()=>{
+
+  const el=document.createElement("div");
+  el.className="falling";
+  el.textContent=items[Math.floor(Math.random()*items.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(17+Math.random()*20)+"px";
+  el.style.animationDuration=(6+Math.random()*5)+"s";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),12000);
+
+ },500);
+
+ for(let i=0;i<35;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.textContent="✦";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(s);
+ }
+}
+
+</script>
+
+</body>
+</html>
